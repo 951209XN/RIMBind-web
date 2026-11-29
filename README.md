@@ -8,7 +8,7 @@ The ten trained SSCP model-C checkpoints used by RIMBind are now available in [`
 
 ## Deployment status
 
-**Research beta.** On 2026-11-26, both fixed numerical cases passed again in the current Space runtime with zero adapter-versus-original probability difference. Ordinary DNA (1A1F, chain A) and RNA (1URN, chain A) predictions were then submitted through the Hugging Face website in a signed-in browser. Both produced CSV, probability-mapped PDB and provenance JSON downloads; residue mappings, probability ranges, PDB probability encoding and all five checkpoint identifiers were checked against the inputs and frozen release. These checks establish that the two tested browser workflows completed; they do not establish continuous availability or formal public-service acceptance. Anonymous programmatic queue requests did not complete successfully, so anonymous/API access remains unverified.
+**Research beta.** On 2026-11-26, both fixed numerical cases passed again in the current Space runtime with zero adapter-versus-original probability difference. Ordinary DNA (1A1F, chain A) and RNA (1URN, chain A) predictions were then submitted through the Hugging Face website in a signed-in browser. Both produced CSV, probability-mapped PDB and provenance JSON downloads; residue mappings, probability ranges, PDB probability encoding and all five checkpoint identifiers were checked against the inputs and frozen release. These checks establish that the two tested browser workflows completed; they do not establish continuous availability or formal public-service acceptance. Anonymous programmatic queue requests did not complete successfully. A Chrome incognito browser check on 2026-11-29 also encountered Hugging Face's **Guest quota reached** message at submission. **Sign in with a free Hugging Face account before submitting predictions.** Ordinary predictions require neither an administrator key nor an API token; a paid subscription is not required. Anonymous/API prediction is not claimed.
 
 The 2026-11-26 deployment repair removes an obsolete `spaces==0.51.3` UI dependency pin that conflicted with the version installed by the Hugging Face Gradio builder. Frozen model weights, model-environment versions, fusion parameters and numerical tolerances are unchanged. The weight release remains `20261118-frozen-C` under the existing `weights-eval-20261118` tag.
 
@@ -23,11 +23,11 @@ Historical cross-hardware differences remain **0.0025442541851654066 (DNA)** and
 
 GitHub Pages is a static local explorer and link to the external predictor. It does not upload structures or call the laboratory server. Select the external link and submit your file separately in the Space. The public frontend's `live_prediction_enabled:false` means there is no in-page inference client; it is not the external Space's model gate.
 
-The Space retains its source/protocol/asset-bound numerical gate. A restart or GPU/runtime change may require owner revalidation. The frontend does not bypass this gate or claim that the Space is currently healthy.
+The Space retains its source/protocol/asset-bound numerical checks. After a restart, wait for **Running** and the prediction form. If **Restart this Space** is shown, select it once. A changed GPU/runtime or persistent startup error may still require maintainer attention. The frontend does not bypass these checks or provide a live health guarantee.
 
 ## Quick start
 
-1. Open the external GPU predictor.
+1. Open the external GPU predictor and **sign in with a free Hugging Face account**. If the Space is sleeping, use **Restart this Space** if shown and wait for the prediction form.
 2. Choose a PDB file, at most 2 MiB. Select one alphanumeric chain containing at most 600 observed standard amino acids, each with a Cα coordinate. Only the first PDB model is used.
 3. Choose DNA or RNA. If providing FASTA, it must match the observed chain exactly. If known, supply the original four-character PDB accession for same-accession template exclusion; filenames are not trusted as identity.
 4. Read and confirm the upload/privacy notice, then select **Predict binding residues**. Wait for the shared GPU allocation; do not submit repeatedly.
