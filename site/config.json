@@ -4,8 +4,8 @@
   "live_prediction_enabled": false,
   "inference_route": "external_space_only",
   "direct_upload_from_pages": false,
-  "service_status": "Research beta · DNA/RNA browser workflows checked",
-  "evidence_date": "2026-11-26",
+  "service_status": "Research beta \u00b7 free Hugging Face sign-in required",
+  "evidence_date": "2026-11-29",
   "model_version": "DNA FULL / RNA CR",
   "threshold": 0.5,
   "historical_workflow_check_date": "2026-10-23"
