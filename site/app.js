@@ -20,7 +20,7 @@ function drawMolecule(){
   viewer.clear();if(!state.pdb){viewer.render();return;}
   const mode=$('colour-mode').value,lookup=new Map();
   if(state.mapping&&state.rows.length){try{assertMapping(state.rows,state.mapping);state.mapping.residues.forEach((r,i)=>lookup.set(r.key,state.rows[i][mode]));}catch(e){setText('input-report',e.message);}}
-  viewer.addModel(state.pdb,'pdb');viewer.setStyle({},{cartoon:{colorfunc:a=>scoreColor(lookup.get(`${a.chain}|${a.resi}|${a.icode||''}`),mode==='difference'),thickness:.55}});
+  viewer.addModel(state.pdb,'pdb');viewer.setStyle({},{cartoon:{colorfunc:a=>scoreColor(lookup.get(`${a.chain}|${a.resi}|${String(a.icode||'').trim()}`),mode==='difference'),thickness:.55}});
   viewer.zoomTo();viewer.render();
 }
 function draw(){
