@@ -24,6 +24,7 @@ function drawMolecule(){
   viewer.zoomTo();viewer.render();
 }
 function draw(){
+  setText('residue-detail','Point to a residue to inspect its scores.');
   setText('residue-count',String(state.rows.length));setText('binding-count',String(state.rows.filter(r=>r.rimbind_probability>=.5).length));
   const map=$('sequence-map');map.replaceChildren();for(const r of state.rows){const b=document.createElement('button');b.className='residue';b.textContent=r.amino_acid;b.style.background=scoreColor(r.rimbind_probability);const description=`${r.residue_index} ${r.amino_acid} · SSCP ${r.sscp_probability.toFixed(3)} · RIMBind ${r.rimbind_probability.toFixed(3)}`;b.title=description;b.setAttribute('aria-label',description);b.addEventListener('pointerenter',()=>setText('residue-detail',description));b.addEventListener('focus',()=>setText('residue-detail',description));map.append(b);}
   $('download-csv').disabled=!state.rows.length;$('download-json').disabled=!state.rows.length;$('download-pdb').disabled=!state.rows.length||!state.mapping||state.rows.map(r=>r.amino_acid).join('')!==state.mapping.sequence;
