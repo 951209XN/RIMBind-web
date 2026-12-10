@@ -20,6 +20,8 @@ Confirm permission to upload and the privacy notice, then select **Predict bindi
 
 DNA uses FULL; RNA uses CR (`NO_TEMPLATE_COUNT`). A lack of qualified templates can leave RIMBind equal to SSCP. A memory-driven probability change is not proof of improved correctness. AP, AUROC, F1 and MCC require experimental labels and are not calculated for anonymous unlabeled predictions. Existing probability tables loaded into the local explorer are visualization only, not rerun or independently authenticated predictions. Retain original Space downloads as the authoritative provenance/mapping record.
 
+To view a saved prediction, inspect the matching PDB and chain in the local explorer, open **View your existing prediction CSV**, and select **Choose CSV file**. The selected filename appears beside the button; a successful load reports the number of rows validated for visualization. The visible file controls remain in English regardless of the browser language and support keyboard selection.
+
 Download all outputs promptly, before navigating away. The server does not promise persistent job history or recovery of expired downloads. The local explorer's 6JHE example is precomputed, not a live request or a new accuracy benchmark. No automatic structure prediction is provided.
 
 ## Privacy and storage
